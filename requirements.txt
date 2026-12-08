@@ -1,0 +1,23 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Data app de frotas -- Streamlit sobre snapshot Parquet local, somente leitura.
+# Versoes fixadas nas ja instaladas no ambiente do projeto (Python 3.13).
+
+streamlit==1.50.0
+pandas==2.3.3
+
+# Camada de dados: DuckDB consulta os Parquet de dados/ em processo, com o proprio
+# leitor de Parquet. Nao ha servidor, nao ha rede e nao ha credencial -- ver
+# requirements-dev.txt para o que gera o snapshot.
+duckdb==1.5.5
+
+# pyarrow nao e importado por nenhum modulo daqui: e dependencia dura do streamlit
+# (pyarrow>=7.0) e o que o exportador usa em to_parquet. Fica fixado para a versao
+# nao mudar sozinha num redeploy.
+pyarrow==22.0.0
+
+# Leitura executiva (opcional). Sem ANTHROPIC_API_KEY o bloco explica como ligar
+# e o resto do app funciona igual -- nenhum numero da tela depende disto.
+anthropic>=1.0
+
+# Visualizacao (usada pela camada de UI; a camada de dados nao depende dela)
+plotly==6.3.1
